@@ -1,0 +1,1514 @@
+/* ===== SkillSwap – "time-credit ticket" theme (blue / purple / white) ===== */
+:root {
+    --bg: #f2f0ff;
+    --card: #fff;
+    --text: #17133f;
+    --ink: #17133f;
+    --muted: #66638f;
+    --line: #d9d5f7;
+    --soft: #ebe8ff;
+    --blue: #2f5bff;
+    --purple: #7c3aed;
+    --grad: linear-gradient(120deg, #2f5bff, #7c3aed);
+    --ok: #15803d;
+    --err: #dc2626;
+    --warn: #b45309;
+    --pop: #7c3aed;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif
+}
+
+[data-theme=dark] {
+    --bg: #000;
+    --card: #0b0a1a;
+    --text: #f1efff;
+    --ink: #8f86ff;
+    --muted: #a8a5d6;
+    --line: #25214f;
+    --soft: #16133a;
+    --pop: #5b3df0;
+    --ok: #4ade80;
+    --err: #f87171;
+    --warn: #fbbf24
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    line-height: 1.45;
+    background: var(--bg) radial-gradient(var(--line) 1px, transparent 1.2px) 0 0/22px 22px
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--serif);
+    margin: .2em 0 .5em;
+    line-height: 1.15
+}
+
+h2 {
+    font-size: 1.6rem;
+    margin-top: 1.6em
+}
+
+.muted {
+    color: var(--muted);
+    font-size: .9rem
+}
+
+:focus-visible {
+    outline: 3px solid var(--purple);
+    outline-offset: 2px
+}
+
+/* Top bar */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: .6rem 1rem;
+    background: color-mix(in srgb, var(--card) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--ink)
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    font: 800 1.45rem var(--serif);
+    letter-spacing: -.02em
+}
+
+/* logo = a clock dial: gradient ring, white face, one hand */
+.logo-mark {
+    position: relative;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--grad);
+    box-shadow: 2px 2px 0 var(--ink)
+}
+
+.logo-mark::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    background: #fff
+}
+
+.logo-mark::after {
+    content: "";
+    position: absolute;
+    left: 16px;
+    top: 9px;
+    width: 2px;
+    height: 9px;
+    background: var(--purple);
+    border-radius: 2px;
+    box-shadow: 4px 7px 0 -0px var(--blue)
+}
+
+.top-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    align-items: center
+}
+
+.member-pick {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    font-size: .85rem;
+    color: var(--muted)
+}
+
+.credit-chip {
+    background: var(--grad);
+    color: #fff;
+    padding: .35rem .8rem;
+    border-radius: 99px;
+    font-weight: 800;
+    box-shadow: 2px 2px 0 var(--ink)
+}
+
+/* Layout & nav */
+.layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    max-width: 1320px;
+    margin: auto
+}
+
+.nav {
+    position: sticky;
+    top: 66px;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+    padding: 1.2rem 1rem
+}
+
+.nav button {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .7rem 1rem;
+    border: 2px solid transparent;
+    border-radius: 99px;
+    background: none;
+    color: var(--text);
+    font-weight: 600;
+    font-size: .95rem;
+    font-family: inherit;
+    cursor: pointer;
+    text-align: left
+}
+
+.nav button:hover {
+    border-color: var(--line);
+    background: var(--card)
+}
+
+.nav button i {
+    font-style: normal
+}
+
+.nav button.active {
+    background: var(--grad);
+    color: #fff;
+    box-shadow: 3px 3px 0 var(--ink)
+}
+
+main {
+    padding: 1.2rem 1.4rem 3rem;
+    min-width: 0
+}
+
+/* Hero with slow clock dial */
+.hero {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    border-radius: 26px;
+    padding: 2.2rem 1.8rem;
+    border: 2px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--pop);
+    background: radial-gradient(circle at 88% 15%, #7c3aed 0, transparent 48%), linear-gradient(135deg, #17133f, #2b1b7a 62%, #2f5bff)
+}
+
+.hero>* {
+    position: relative;
+    z-index: 1
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    right: -70px;
+    top: -70px;
+    width: 310px;
+    height: 310px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(rgba(255, 255, 255, .55) 0 1.2deg, transparent 1.2deg 30deg);
+    -webkit-mask: radial-gradient(circle, transparent 66%, #000 67%, #000 72%, transparent 73%);
+    mask: radial-gradient(circle, transparent 66%, #000 67%, #000 72%, transparent 73%);
+    animation: spin 90s linear infinite
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg)
+    }
+}
+
+.hero h1 {
+    font-size: clamp(2.1rem, 6vw, 3.7rem);
+    letter-spacing: -.03em;
+    max-width: 13ch;
+    margin: 0 0 .4em
+}
+
+.hero p {
+    margin: .3rem 0;
+    max-width: 52ch;
+    font-size: 1.05rem;
+    opacity: .92
+}
+
+/* Identity card */
+.id-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.3rem;
+    padding: .8rem 1.4rem .8rem .8rem;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .14);
+    border: 1.5px solid rgba(255, 255, 255, .5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, .3)
+}
+
+.id-avatar {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #fff;
+    color: #5b21b6;
+    font: 800 1.3rem var(--serif);
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, .3)
+}
+
+.id-text {
+    display: flex;
+    flex-direction: column;
+    gap: .15rem;
+    min-width: 0
+}
+
+.id-label {
+    font-size: .78rem;
+    opacity: .85
+}
+
+.id-name {
+    font: 800 clamp(1.25rem, 3.5vw, 1.75rem) var(--serif);
+    line-height: 1.1
+}
+
+.id-roll {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    margin-top: .25rem;
+    font-size: .85rem
+}
+
+.id-roll span {
+    opacity: .85
+}
+
+.id-roll b {
+    padding: .15rem .65rem;
+    border-radius: 99px;
+    background: #fff;
+    color: #4c1d95;
+    font-size: .95rem;
+    letter-spacing: .08em
+}
+
+/* Stats, panels, lists */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: .9rem;
+    margin-top: 1.2rem
+}
+
+.stat,
+.panel,
+.item {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 16px
+}
+
+.stat {
+    padding: .9rem 1rem
+}
+
+.stat b {
+    display: block;
+    font: 800 2rem var(--serif);
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent
+}
+
+.panel {
+    padding: 1.1rem;
+    margin-bottom: 1rem
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: .7rem
+}
+
+.item {
+    padding: .85rem 1.05rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .6rem;
+    align-items: center
+}
+
+.row-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem
+}
+
+.status {
+    padding: .15rem .6rem;
+    border-radius: 99px;
+    font-size: .78rem;
+    font-weight: 700
+}
+
+.s-Booked {
+    background: #dbeafe;
+    color: #1d4ed8
+}
+
+.s-Completed {
+    background: #dcfce7;
+    color: #166534
+}
+
+.s-Cancelled {
+    background: #fee2e2;
+    color: #991b1b
+}
+
+.stars button {
+    border: 0;
+    background: none;
+    font-size: 1.6rem;
+    cursor: pointer;
+    color: #f59e0b;
+    padding: 0 .1rem
+}
+
+/* Offer cards = time-credit tickets (cost sits on the tear-off stub) */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 1.3rem
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 86px;
+    background: var(--card);
+    border: 2px solid var(--ink);
+    border-radius: 18px;
+    box-shadow: 5px 5px 0 var(--pop);
+    transition: transform .15s, box-shadow .15s
+}
+
+.card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--pop)
+}
+
+.tk-main {
+    padding: 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+    min-width: 0
+}
+
+.tk-main h3 {
+    margin: .15rem 0;
+    font-size: 1.25rem
+}
+
+.card-top {
+    display: flex;
+    gap: .4rem;
+    flex-wrap: wrap
+}
+
+.tk-stub {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    background: var(--grad);
+    border-left: 2px dashed var(--ink)
+}
+
+.tk-stub b {
+    font: 800 2.5rem/1 var(--serif)
+}
+
+.tk-stub span {
+    font-size: .72rem;
+    opacity: .9
+}
+
+.tk-stub::before,
+.tk-stub::after {
+    content: "";
+    position: absolute;
+    left: -12px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--ink)
+}
+
+.tk-stub::before {
+    top: -12px
+}
+
+.tk-stub::after {
+    bottom: -12px
+}
+
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    font-size: .88rem;
+    color: var(--muted)
+}
+
+.badge {
+    background: var(--soft);
+    color: var(--blue);
+    padding: .15rem .6rem;
+    border-radius: 99px;
+    font-size: .78rem;
+    font-weight: 700
+}
+
+[data-theme=dark] .badge {
+    color: #b4aeff
+}
+
+.badge.warn {
+    color: var(--warn)
+}
+
+/* Forms & buttons */
+input,
+select,
+button {
+    font: inherit
+}
+
+input,
+select {
+    padding: .5rem .7rem;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--text);
+    min-width: 0
+}
+
+.btn {
+    padding: .5rem .95rem;
+    border-radius: 10px;
+    border: 2px solid var(--ink);
+    background: var(--card);
+    color: var(--text);
+    cursor: pointer;
+    font-weight: 700
+}
+
+.btn:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    box-shadow: 2px 2px 0 var(--ink)
+}
+
+.btn:active:not(:disabled) {
+    transform: translate(1px, 1px);
+    box-shadow: none
+}
+
+.btn.primary {
+    background: var(--grad);
+    color: #fff
+}
+
+.btn.danger {
+    color: var(--err);
+    border-color: var(--err)
+}
+
+.btn.ghost {
+    background: none;
+    border-color: var(--line)
+}
+
+.btn:disabled {
+    opacity: .5;
+    cursor: not-allowed
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.3fr;
+    gap: .6rem;
+    margin-bottom: 1.2rem
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: .8rem;
+    margin-bottom: .8rem
+}
+
+.form-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    font-size: .85rem;
+    font-weight: 700
+}
+
+.inline {
+    display: flex;
+    gap: .4rem
+}
+
+.inline input {
+    flex: 1
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin-bottom: .8rem
+}
+
+.chip {
+    background: var(--soft);
+    border-radius: 99px;
+    padding: .25rem .3rem .25rem .8rem;
+    font-size: .85rem
+}
+
+.chip button {
+    border: 0;
+    background: none;
+    color: var(--err);
+    cursor: pointer;
+    font-weight: 700
+}
+
+/* Table */
+.table-wrap {
+    overflow-x: auto;
+    margin-top: 1rem;
+    border: 2px solid var(--ink);
+    border-radius: 16px;
+    background: var(--card);
+    box-shadow: 4px 4px 0 var(--pop)
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 520px
+}
+
+th,
+td {
+    padding: .65rem .85rem;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    font-size: .9rem
+}
+
+th {
+    background: var(--soft)
+}
+
+.pos {
+    color: var(--ok);
+    font-weight: 700
+}
+
+.neg {
+    color: var(--err);
+    font-weight: 700
+}
+
+/* Modal & toasts */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(15, 10, 50, .6);
+    display: grid;
+    place-items: center;
+    padding: 1rem
+}
+
+.modal[hidden],
+.view[hidden] {
+    display: none
+}
+
+.modal-box {
+    position: relative;
+    background: var(--card);
+    border: 2px solid var(--ink);
+    border-radius: 18px;
+    box-shadow: 6px 6px 0 var(--pop);
+    padding: 1.3rem;
+    width: min(520px, 100%);
+    max-height: 85vh;
+    overflow: auto
+}
+
+.close {
+    position: absolute;
+    right: .7rem;
+    top: .5rem;
+    border: 0;
+    background: none;
+    font-size: 1.2rem;
+    color: var(--text);
+    cursor: pointer
+}
+
+.slotlist {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem
+}
+
+.slotlist li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+    padding: .5rem .7rem;
+    border: 1.5px dashed var(--line);
+    border-radius: 10px
+}
+
+#toasts {
+    position: fixed;
+    right: 1rem;
+    top: 80px;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    max-width: min(380px, calc(100vw - 2rem))
+}
+
+.toast {
+    padding: .8rem 1rem;
+    border-radius: 12px;
+    color: #fff;
+    font-weight: 600;
+    border: 2px solid #17133f;
+    box-shadow: 4px 4px 0 rgba(23, 19, 63, .5)
+}
+
+.toast.success {
+    background: #15803d
+}
+
+.toast.error {
+    background: #dc2626
+}
+
+/* Responsive: sidebar becomes a bottom bar under 900px */
+@media (max-width:900px) {
+    .layout {
+        display: block
+    }
+
+    .nav {
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 30;
+        flex-direction: row;
+        justify-content: space-around;
+        gap: 0;
+        padding: .3rem;
+        background: var(--card);
+        border-top: 2px solid var(--ink)
+    }
+
+    .nav button {
+        flex-direction: column;
+        gap: .1rem;
+        padding: .4rem .5rem;
+        font-size: .7rem;
+        text-align: center;
+        border-radius: 12px
+    }
+
+    main {
+        padding: 1rem 1rem 6rem
+    }
+
+    .filters {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .filters input {
+        grid-column: 1/-1
+    }
+}
+
+@media (max-width:520px) {
+    .member-pick span {
+        display: none
+    }
+
+    .grid {
+        grid-template-columns: 1fr
+    }
+
+    .hero {
+        padding: 1.5rem 1.2rem
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    * {
+        transition: none !important;
+        animation: none !important
+    }
+}
+
+/* ===================== ANIMATION LAYER ===================== */
+/* Drifting glow orbs behind everything */
+.bg-orbs {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none
+}
+
+.bg-orbs i {
+    position: absolute;
+    width: 46vmax;
+    height: 46vmax;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: .32
+}
+
+.bg-orbs i:nth-child(1) {
+    background: #2f5bff;
+    left: -14vmax;
+    top: -12vmax;
+    animation: drift1 22s ease-in-out infinite alternate
+}
+
+.bg-orbs i:nth-child(2) {
+    background: #7c3aed;
+    right: -16vmax;
+    top: 18vh;
+    animation: drift2 26s ease-in-out infinite alternate
+}
+
+.bg-orbs i:nth-child(3) {
+    background: #a78bfa;
+    left: 22vw;
+    bottom: -24vmax;
+    animation: drift3 30s ease-in-out infinite alternate;
+    opacity: .22
+}
+
+[data-theme=light] .bg-orbs i {
+    opacity: .2
+}
+
+@keyframes drift1 {
+    to {
+        transform: translate(30vw, 22vh) scale(1.2)
+    }
+}
+
+@keyframes drift2 {
+    to {
+        transform: translate(-26vw, -18vh) scale(.85)
+    }
+}
+
+@keyframes drift3 {
+    to {
+        transform: translate(-20vw, -24vh) scale(1.25)
+    }
+}
+
+.layout {
+    position: relative;
+    z-index: 1
+}
+
+/* Hero: flowing gradient, floating icons, rising headline */
+.hero {
+    background-size: 100% 100%, 260% 260%;
+    animation: heroflow 14s ease-in-out infinite alternate
+}
+
+@keyframes heroflow {
+    from {
+        background-position: 0 0, 0% 50%
+    }
+
+    to {
+        background-position: 0 0, 100% 50%
+    }
+}
+
+.hero::after {
+    animation-duration: 40s
+}
+
+.hero h1,
+.hero p,
+.hero .id-card {
+    animation: rise .8s cubic-bezier(.2, .8, .2, 1) both
+}
+
+.hero p {
+    animation-delay: .15s
+}
+
+.hero .id-card {
+    animation-delay: .3s
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(24px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+.hero>.coin {
+    position: absolute;
+    z-index: 0;
+    font-size: 2rem;
+    opacity: .5;
+    animation: floaty 6s ease-in-out infinite
+}
+
+.coin.c1 {
+    right: 14%;
+    top: 18%
+}
+
+.coin.c2 {
+    right: 30%;
+    bottom: 12%;
+    animation-delay: -2s;
+    font-size: 2.6rem
+}
+
+.coin.c3 {
+    right: 6%;
+    bottom: 22%;
+    animation-delay: -4s;
+    color: #fff
+}
+
+@keyframes floaty {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(-8deg)
+    }
+
+    50% {
+        transform: translateY(-22px) rotate(10deg)
+    }
+}
+
+/* Logo + balance chip */
+.logo-mark {
+    animation: spin 14s linear infinite
+}
+
+.logo:hover .logo-mark {
+    animation-duration: 2s
+}
+
+.credit-chip.bump {
+    animation: bump .6s cubic-bezier(.3, 1.6, .5, 1)
+}
+
+@keyframes bump {
+    0% {
+        transform: scale(1)
+    }
+
+    40% {
+        transform: scale(1.35) rotate(-4deg)
+    }
+
+    100% {
+        transform: scale(1)
+    }
+}
+
+/* Page switch: sections fade in, items cascade */
+.view:not([hidden]) {
+    animation: viewin .45s ease both
+}
+
+@keyframes viewin {
+    from {
+        opacity: 0;
+        transform: translateY(14px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+.view.enter :is(.grid, .list, .stats)>*,
+.view.enter .table-wrap,
+.view.enter .panel {
+    animation: pop .6s cubic-bezier(.2, .9, .3, 1.1) backwards;
+    animation-delay: calc(var(--i, 0)*70ms)
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: translateY(26px) scale(.94)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+/* Ticket stub keeps shimmering; card tilts on hover */
+.tk-stub {
+    background: linear-gradient(120deg, #2f5bff, #7c3aed, #a78bfa, #2f5bff);
+    background-size: 300% 100%;
+    animation: flow 7s linear infinite
+}
+
+@keyframes flow {
+    to {
+        background-position: 300% 0
+    }
+}
+
+.card:hover {
+    transform: translate(-3px, -5px) rotate(-.7deg)
+}
+
+.card:hover .tk-stub b {
+    animation: wiggle .5s
+}
+
+@keyframes wiggle {
+    30% {
+        transform: scale(1.25) rotate(-8deg)
+    }
+
+    60% {
+        transform: scale(1.1) rotate(6deg)
+    }
+}
+
+/* Buttons: light sweep on hover, nav pop */
+.btn.primary {
+    position: relative;
+    overflow: hidden
+}
+
+.btn.primary::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -60%;
+    width: 40%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent);
+    transform: skewX(-20deg)
+}
+
+.btn.primary:hover:not(:disabled)::after {
+    animation: sweep .7s
+}
+
+@keyframes sweep {
+    to {
+        left: 130%
+    }
+}
+
+.nav button {
+    transition: transform .2s, background .2s, box-shadow .2s
+}
+
+.nav button:hover {
+    transform: translateX(4px)
+}
+
+.nav button.active {
+    animation: navpop .4s cubic-bezier(.3, 1.6, .5, 1)
+}
+
+@keyframes navpop {
+    from {
+        transform: scale(.9)
+    }
+
+    to {
+        transform: none
+    }
+}
+
+/* Modal, toasts, confetti */
+.modal:not([hidden]) {
+    animation: fade .2s
+}
+
+.modal-box {
+    animation: modalpop .35s cubic-bezier(.3, 1.5, .5, 1)
+}
+
+@keyframes fade {
+    from {
+        opacity: 0
+    }
+}
+
+@keyframes modalpop {
+    from {
+        opacity: 0;
+        transform: scale(.8) translateY(30px)
+    }
+}
+
+.toast {
+    animation: toastin .5s cubic-bezier(.3, 1.5, .5, 1)
+}
+
+@keyframes toastin {
+    from {
+        opacity: 0;
+        transform: translateX(120%)
+    }
+}
+
+.confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 80;
+    overflow: hidden
+}
+
+.confetti i {
+    position: absolute;
+    top: 35%;
+    width: 9px;
+    height: 14px;
+    border-radius: 2px;
+    animation: conf 1.5s cubic-bezier(.2, .7, .4, 1) forwards
+}
+
+@keyframes conf {
+    to {
+        transform: translate(var(--x), 70vh) rotate(var(--r));
+        opacity: 0
+    }
+}
+
+/* Name intro: letters fly in from random positions, land in place, then bob like a wave */
+.id-name .sp {
+    display: inline-block;
+    width: .3em
+}
+
+.id-name .ch {
+    display: inline-block;
+    animation: letterfly 1.8s cubic-bezier(.2, .9, .3, 1.25) backwards, letterbob 3.4s ease-in-out infinite;
+    animation-delay: calc(.5s + var(--k)*80ms), calc(2.6s + var(--k)*120ms)
+}
+
+@keyframes letterfly {
+    0% {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(.2);
+        filter: blur(8px)
+    }
+
+    60% {
+        opacity: 1;
+        filter: blur(0)
+    }
+
+    100% {
+        transform: none
+    }
+}
+
+@keyframes letterbob {
+
+    0%,
+    100% {
+        transform: translateY(0)
+    }
+
+    50% {
+        transform: translateY(-4px)
+    }
+}
+
+.id-card {
+    overflow: visible
+}
+
+/* Front-page story: why SkillSwap exists / why use it */
+.why .grid {
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.1rem
+}
+
+.why-card {
+    background: var(--card);
+    border: 2px solid var(--ink);
+    border-radius: 16px;
+    padding: 1rem 1.1rem;
+    box-shadow: 4px 4px 0 var(--pop);
+    transition: transform .2s, box-shadow .2s
+}
+
+.why-card:hover {
+    transform: translate(-3px, -4px) rotate(-.6deg);
+    box-shadow: 7px 7px 0 var(--pop)
+}
+
+.why-card .emoji {
+    display: inline-block;
+    font-size: 2rem;
+    animation: floaty 5s ease-in-out infinite
+}
+
+.why-card:nth-child(even) .emoji {
+    animation-delay: -2.5s
+}
+
+.why-card h3 {
+    margin: .3rem 0 .25rem;
+    font-size: 1.15rem
+}
+
+.why-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: .93rem
+}
+
+.why-line {
+    max-width: 62ch;
+    margin: 1.1rem 0 0;
+    font-size: 1.05rem
+}
+
+.big-idea {
+    margin: 1.8rem 0 0;
+    padding: 1.3rem 1.5rem;
+    border-radius: 18px;
+    border: 2px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--pop);
+    background: var(--card);
+    font: 800 clamp(1.3rem, 3.6vw, 2rem)/1.25 var(--serif);
+    text-align: center;
+    background-image: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    position: relative
+}
+
+.idea-label {
+    margin: 1.8rem 0 -.6rem;
+    font: 700 1.05rem var(--serif);
+    color: var(--muted);
+    text-align: center
+}
+
+.closing {
+    text-align: center;
+    margin: 1.4rem auto 0;
+    max-width: 60ch
+}
+
+.closing p {
+    font-size: 1.1rem;
+    margin: 0 0 1rem
+}
+
+.closing .btn {
+    padding: .7rem 1.6rem;
+    font-size: 1.05rem
+}
+
+/* ===================== MORE ANIMATION ===================== */
+/* Scroll progress bar */
+.progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    width: 0;
+    z-index: 100;
+    background: var(--grad);
+    box-shadow: 0 0 12px #7c3aed
+}
+
+.bg-orbs {
+    transition: transform .8s ease-out
+}
+
+/* Typing headline */
+.rotator {
+    font: 700 clamp(1.1rem, 3vw, 1.5rem) var(--serif) !important;
+    opacity: 1 !important
+}
+
+.rot {
+    background: linear-gradient(90deg, #8fb0ff, #d3b8ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-style: italic
+}
+
+.caret {
+    display: inline-block;
+    width: 3px;
+    height: 1.1em;
+    margin-left: 3px;
+    vertical-align: -.15em;
+    background: #fff;
+    animation: blink .8s steps(1) infinite
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0
+    }
+}
+
+/* Skills ticker */
+.marquee {
+    overflow: hidden;
+    margin: 1.2rem 0 .2rem;
+    border-block: 2px solid var(--ink);
+    background: var(--card);
+    padding: .55rem 0;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)
+}
+
+.track {
+    display: flex;
+    gap: 2.2rem;
+    width: max-content;
+    animation: marq 38s linear infinite;
+    font-weight: 700
+}
+
+.marquee:hover .track {
+    animation-play-state: paused
+}
+
+@keyframes marq {
+    to {
+        transform: translateX(-50%)
+    }
+}
+
+/* Spotlight that follows the mouse + 3D tilt */
+.why-card,
+.stat {
+    position: relative;
+    overflow: hidden
+}
+
+.card::before,
+.why-card::before,
+.stat::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .25s;
+    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(124, 58, 237, .32), transparent 65%)
+}
+
+.card:hover::before,
+.why-card:hover::before,
+.stat:hover::before {
+    opacity: 1
+}
+
+.card:hover {
+    transform: var(--tilt, translate(-3px, -5px) rotate(-.7deg))
+}
+
+/* Scroll reveal (replaces the load-time pop for the story section) */
+.view.enter .why .grid>* {
+    animation: none
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(42px) scale(.94)
+}
+
+.reveal.in {
+    opacity: 1;
+    transform: none;
+    transition: opacity .7s var(--d, 0ms), transform .7s cubic-bezier(.2, .9, .3, 1.1) var(--d, 0ms)
+}
+
+.why-card.reveal.in:hover {
+    transform: var(--tilt, translate(-3px, -4px) rotate(-.6deg));
+    transition: transform .12s, box-shadow .2s
+}
+
+/* Quote shimmer, heading underline draw, pulsing live dot, nav icon hop */
+.big-idea {
+    background-image: linear-gradient(90deg, #4f7bff, #c4a3ff, #4f7bff);
+    background-size: 200% 100%;
+    animation: shine 5s linear infinite
+}
+
+@keyframes shine {
+    to {
+        background-position: 200% 0
+    }
+}
+
+.view h2 {
+    display: inline-block
+}
+
+.view h2::after {
+    content: "";
+    display: block;
+    height: 4px;
+    margin-top: .2em;
+    border-radius: 4px;
+    background: var(--grad)
+}
+
+.view.enter h2::after {
+    animation: draw .9s .25s cubic-bezier(.2, .9, .3, 1) backwards
+}
+
+@keyframes draw {
+    from {
+        width: 0
+    }
+
+    to {
+        width: 100%
+    }
+}
+
+.live {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: .4rem;
+    border-radius: 50%;
+    background: #22c55e;
+    animation: pulse 1.6s ease-out infinite
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, .7)
+    }
+
+    100% {
+        box-shadow: 0 0 0 9px rgba(34, 197, 94, 0)
+    }
+}
+
+.nav button:hover i {
+    display: inline-block;
+    animation: hop .5s
+}
+
+@keyframes hop {
+    40% {
+        transform: translateY(-6px) scale(1.2)
+    }
+}
+
+/* Click ripple */
+.btn {
+    position: relative;
+    overflow: hidden
+}
+
+.ripple {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    margin: -6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .65);
+    pointer-events: none;
+    animation: ripple .65s ease-out forwards
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(22);
+        opacity: 0
+    }
+}

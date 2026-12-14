@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>SkillSwap – Peer Skill Exchange &amp; Time-Credit Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="progress" class="progress" aria-hidden="true"></div>
+    <div class="bg-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+    <header class="topbar">
+        <div class="logo"><span class="logo-mark" aria-hidden="true"></span><span>SkillSwap</span></div>
+        <div class="top-actions">
+            <label class="member-pick"><span>Demo member</span><select id="memberSelect"
+                    aria-label="Switch demo member"></select></label>
+            <span class="credit-chip" id="topBalance"></span>
+            <button class="btn ghost" data-act="theme" title="Toggle dark mode">🌓</button>
+            <button class="btn ghost" data-act="reset">Reset Demo</button>
+        </div>
+    </header>
+
+    <div class="layout">
+        <nav class="nav" id="nav">
+            <button data-act="nav" data-view="home" class="active"><i>🏠</i><span>Home</span></button>
+            <button data-act="nav" data-view="market"><i>🛒</i><span>Marketplace</span></button>
+            <button data-act="nav" data-view="sessions"><i>📅</i><span>My Sessions</span></button>
+            <button data-act="nav" data-view="wallet"><i>💳</i><span>Wallet</span></button>
+            <button data-act="nav" data-view="mentor"><i>🎓</i><span>Mentor Desk</span></button>
+        </nav>
+
+        <main>
+            <!-- HOME / LANDING -->
+            <section id="view-home" class="view">
+                <div class="hero">
+                    <span class="coin c1" aria-hidden="true">⏱</span><span class="coin c2"
+                        aria-hidden="true">🎟</span><span class="coin c3" aria-hidden="true">★</span>
+                    <h1>Trade skills, not money.</h1>
+                    <p class="rotator">Learn <span id="rot" class="rot">guitar</span><span class="caret"></span>
+                        &nbsp;Teach what you know.</p>
+                    <p>Teach what you know, earn time credits, and spend them learning something new from fellow
+                        students.</p>
+                    <div class="id-card">
+                        <span class="id-avatar" aria-hidden="true">JR</span>
+                        <div class="id-text">
+                            <span class="id-label">Created by</span>
+                            <span class="id-name">J Rehan Shaikh</span>
+                            <span class="id-roll"><span>Roll No</span><b>2601010038</b></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="marquee" aria-hidden="true">
+                    <div class="track">
+                        <span>🐍 Python</span><span>🎸 Guitar</span><span>🎨 Figma</span><span>🗣️
+                            Spanish</span><span>📐 Calculus</span><span>🎹 Piano</span><span>💼 Interview
+                            prep</span><span>⚛️ React</span><span>✍️ Writing</span><span>🏗️ System design</span>
+                        <span>🐍 Python</span><span>🎸 Guitar</span><span>🎨 Figma</span><span>🗣️
+                            Spanish</span><span>📐 Calculus</span><span>🎹 Piano</span><span>💼 Interview
+                            prep</span><span>⚛️ React</span><span>✍️ Writing</span><span>🏗️ System design</span>
+                    </div>
+                </div>
+
+                <section class="why">
+                    <h2>Why I built SkillSwap</h2>
+                    <div class="grid">
+                        <div class="why-card"><span class="emoji" aria-hidden="true">😅</span>
+                            <h3>Everyone is broke</h3>
+                            <p>My wallet is in permanent low-battery mode, and samosas are not accepted as payment at
+                                the library.</p>
+                        </div>
+                        <div class="why-card"><span class="emoji" aria-hidden="true">🎸</span>
+                            <h3>Everyone is secretly talented</h3>
+                            <p>The quiet guy in the back row plays piano like a pro. Nobody knows, because nobody asks.
+                            </p>
+                        </div>
+                        <div class="why-card"><span class="emoji" aria-hidden="true">🌙</span>
+                            <h3>Everyone needs help at 2 a.m.</h3>
+                            <p>Exam tomorrow, and we all just discovered we never understood Data Structures.</p>
+                        </div>
+                    </div>
+                    <p class="why-line">So I made <strong>time</strong> the money. Teach for 30 minutes, earn credits,
+                        spend them learning from someone else. No bank, no UPI, no "bro, I'll pay you tomorrow".</p>
+
+                    <h2>Why you should use it</h2>
+                    <div class="grid">
+                        <div class="why-card"><span class="emoji" aria-hidden="true">🆓</span>
+                            <h3>It is free</h3>
+                            <p>I checked my budget and I cannot afford to charge you anyway.</p>
+                        </div>
+                        <div class="why-card"><span class="emoji" aria-hidden="true">🤑</span>
+                            <h3>Rich instantly</h3>
+                            <p>Everyone starts with 10 credits. That is more than most of us have at the end of the
+                                month.</p>
+                        </div>
+                        <div class="why-card"><span class="emoji" aria-hidden="true">🛡️</span>
+                            <h3>Never goes negative</h3>
+                            <p>The app protects you from your own bad decisions. The friend I wish I had while shopping.
+                            </p>
+                        </div>
+                        <div class="why-card"><span class="emoji" aria-hidden="true">🧾</span>
+                            <h3>No fake numbers</h3>
+                            <p>Every credit is in a ledger. If the wallet says 7, it is 7. More honest than any group
+                                project partner.</p>
+                        </div>
+                        <div class="why-card"><span class="emoji" aria-hidden="true">⏰</span>
+                            <h3>Fair refunds</h3>
+                            <p>Cancel 2+ hours early and get everything back. Cancel late and get half. A polite
+                                "respect people's time".</p>
+                        </div>
+                        <div class="why-card"><span class="emoji" aria-hidden="true">🏆</span>
+                            <h3>Get recognised</h3>
+                            <p>Collect 5-star ratings and climb the Top Mentors board. A ranking you can win without
+                                being the topper.</p>
+                        </div>
+                        <div class="why-card"><span class="emoji" aria-hidden="true">🚪</span>
+                            <h3>No login, no spam</h3>
+                            <p>No password to forget and no verification email lost in spam. Open the page and start.
+                            </p>
+                        </div>
+                        <div class="why-card"><span class="emoji" aria-hidden="true">🎉</span>
+                            <h3>Learning with confetti</h3>
+                            <p>Tickets shimmer and confetti pops when you book. Even 2 a.m. panic gets a celebration.
+                            </p>
+                        </div>
+                    </div>
+                    <p class="idea-label">The big idea in one line:</p>
+                    <blockquote class="big-idea">Everyone is a student, everyone is a teacher, and nobody has to pay a
+                        rupee.</blockquote>
+                    <div class="closing">
+                        <p>So go on, <strong>teach one skill, learn another</strong>, and make your 2 a.m. panic a
+                            little less lonely. Thank you! 🙏</p>
+                        <button class="btn primary" data-act="nav" data-view="market">Start swapping</button>
+                    </div>
+                </section>
+
+                <div id="homeStats" class="stats"></div>
+                <h2>Upcoming sessions</h2>
+                <div id="upcoming" class="list"></div>
+                <h2>Recommended for you</h2>
+                <div id="recommended" class="grid"></div>
+                <h2>Top mentors</h2>
+                <div id="leaders" class="list"></div>
+            </section>
+
+            <!-- MARKETPLACE -->
+            <section id="view-market" class="view" hidden>
+                <h2>Marketplace</h2>
+                <div class="filters">
+                    <input id="fQ" type="search" placeholder="Search skill or mentor…" aria-label="Search">
+                    <select id="fCat" aria-label="Category"></select>
+                    <select id="fLvl" aria-label="Level"></select>
+                    <select id="fSort" aria-label="Sort">
+                        <option value="default">Sort: Default</option>
+                        <option value="costAsc">Credit cost: low → high</option>
+                        <option value="costDesc">Credit cost: high → low</option>
+                        <option value="ratingDesc">Rating: high → low</option>
+                        <option value="ratingAsc">Rating: low → high</option>
+                    </select>
+                </div>
+                <div id="marketGrid" class="grid"></div>
+            </section>
+
+            <!-- MY SESSIONS -->
+            <section id="view-sessions" class="view" hidden>
+                <h2>My Sessions</h2>
+                <p class="muted">Cancel 2+ hours ahead for a full refund; later cancellations refund 50% (rounded down).
+                </p>
+                <div id="sessionList" class="list"></div>
+            </section>
+
+            <!-- WALLET -->
+            <section id="view-wallet" class="view" hidden>
+                <div class="row-between">
+                    <h2>Credit Wallet</h2><button class="btn" data-act="csv">Export CSV</button>
+                </div>
+                <div id="walletSummary" class="stats"></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Session ID</th>
+                                <th>Balance after</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ledgerBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- MENTOR DESK -->
+            <section id="view-mentor" class="view" hidden>
+                <h2>Mentor Desk</h2>
+                <form id="offerForm" class="panel" novalidate>
+                    <h3>Create a skill offer</h3>
+                    <div class="form-grid">
+                        <label>Title<input id="oTitle" maxlength="60" placeholder="e.g. Intro to SQL"></label>
+                        <label>Category<select id="oCat"></select></label>
+                        <label>Level<select id="oLvl"></select></label>
+                        <label>Duration<select id="oDur">
+                                <option value="30">30 minutes</option>
+                                <option value="60">60 minutes</option>
+                            </select></label>
+                        <label>Credit cost (1–5)<input id="oCost" type="number" min="1" max="5" step="1"
+                                value="2"></label>
+                        <label>Add time slot (next 7 days)
+                            <span class="inline"><input id="oSlot" type="datetime-local"><button type="button"
+                                    class="btn" data-act="addslot">Add slot</button></span>
+                        </label>
+                    </div>
+                    <div id="pendingSlots" class="chips"></div>
+                    <button class="btn primary" type="submit">Create offer</button>
+                </form>
+                <h3>My offers</h3>
+                <div id="myOffers" class="list"></div>
+                <h3>Bookings on my offers <span class="muted">(earliest first)</span></h3>
+                <div id="mentorBookings" class="list"></div>
+            </section>
+        </main>
+    </div>
+
+    <div id="modal" class="modal" hidden></div>
+    <div id="toasts" aria-live="polite"></div>
+    <script src="script.js"></script>
+</body>
+
+</html>

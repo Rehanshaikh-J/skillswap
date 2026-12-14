@@ -1,0 +1,18 @@
+.DS_Store
+.venv/
+.vscode/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Generated files
+__pycache__/
+*.py[cod]
+*.log
+node_modules/
